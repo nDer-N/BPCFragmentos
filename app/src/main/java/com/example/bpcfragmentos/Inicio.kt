@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -37,8 +38,20 @@ class Inicio : Fragment() {
         // Inflate the layout for this fragment
        val view:View = inflater.inflate(R.layout.fragment_inicio, container, false)
         val msg = view.findViewById<Button>(R.id.msg)
+        val qr = view.findViewById<Button>(R.id.QR)
+        val gps = view.findViewById<Button>(R.id.GPS)
+        val ubicacion = view.findViewById<TextView>(R.id.Ubicacion)
         msg.setOnClickListener {
             (activity as MainActivity).msg()
+        }
+        qr.setOnClickListener {
+            (activity as MainActivity).readQR()
+        }
+        gps.setOnClickListener {
+            (activity as MainActivity).obtenerUbicacion{
+                ubicacionLeida ->
+                ubicacion.text = ubicacionLeida.toString()
+            }
         }
         return view
     }
