@@ -29,30 +29,14 @@ class Inicio : Fragment() {
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
         }
+
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-       val view:View = inflater.inflate(R.layout.fragment_inicio, container, false)
-        val msg = view.findViewById<Button>(R.id.msg)
-        val qr = view.findViewById<Button>(R.id.QR)
-        val gps = view.findViewById<Button>(R.id.GPS)
-        val ubicacion = view.findViewById<TextView>(R.id.Ubicacion)
-        msg.setOnClickListener {
-            (activity as MainActivity).msg()
-        }
-        qr.setOnClickListener {
-            (activity as MainActivity).readQR()
-        }
-        gps.setOnClickListener {
-            (activity as MainActivity).obtenerUbicacion{
-                ubicacionLeida ->
-                ubicacion.text = ubicacionLeida.toString()
-            }
-        }
+        val view = inflater.inflate(R.layout.fragment_inicio, container, false)
         return view
     }
 

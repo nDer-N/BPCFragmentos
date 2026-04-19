@@ -26,40 +26,6 @@
             android:textAlignment="center"
             android:textSize="20sp" />
 
-        <Button
-            android:id="@+id/msg"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="MSG" />
-
-        <Button
-            android:id="@+id/QR"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Leer QR" />
-
-        <TextView
-            android:id="@+id/QRread"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="QR"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/GPS"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Obtener Ubicacion" />
-
-        <TextView
-            android:id="@+id/Ubicacion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Ubicacion"
-            android:textSize="20sp" />
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

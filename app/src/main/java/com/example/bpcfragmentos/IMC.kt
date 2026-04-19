@@ -1,10 +1,13 @@
 package com.example.bpcfragmentos
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import androidx.fragment.app.Fragment
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -34,8 +37,39 @@ class IMC : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_i_m_c, container, false)
+        val view = inflater.inflate(R.layout.fragment_i_m_c, container, false)
+
+        val peso = view.findViewById<EditText>(R.id.peso)
+        val altura = view.findViewById<EditText>(R.id.altura)
+        val calcular = view.findViewById<Button>(R.id.calcular)
+        val resultado = view.findViewById<TextView>(R.id.resultado)
+
+        calcular.setOnClickListener {
+            val pesoStr = peso.text.toString()
+            val alturaStr = altura.text.toString()
+
+            if (pesoStr.isNotEmpty() && alturaStr.isNotEmpty()) {
+                val pesoVal = pesoStr.toDouble()
+                val alturaVal = alturaStr.toDouble()
+
+                val imc = pesoVal / (alturaVal * alturaVal)
+
+                val categoria = when {
+                    imc < 18.5 -> "Bajo peso"
+                    imc < 25 -> "Normal"
+                    imc < 30 -> "Sobrepeso"
+                    else -> "Obesidad"
+                }
+
+                resultado.text = "IMC: %.2f\n%s".format(imc, categoria)
+            } else {
+                resultado.text = "Ingresa datos válidos"
+            }
+        }
+
+        return view
     }
+
 
     companion object {
         /**
